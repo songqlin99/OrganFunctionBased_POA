@@ -216,7 +216,7 @@ This project is open-sourced under the [MIT License](LICENSE).
 
 ## Contact
 
-- **Author**: QuinnSong  
+- **Author**: Qinglin Song  
 - **Email**: songqinglin2021@sibs.ac.cn  
 - **GitHub**: songqlin99
 
