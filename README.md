@@ -5,18 +5,22 @@ This project leverages a support vector machine model to construct an **organ cl
 
 ---
 
-### Main
+### Main Objectives
 1. Develop an organ clock prediction model, with predictions that can be used to study the relationship between biological rhythms and health.  
 2. Use SHAP values to analyze the contribution of model features, helping to explain the prediction results.  
-3. Construct a simplified model based on SHAP value feature ranking to reduce computational cost and improve interpretability.
-
+3. Simplified Model Construction: Use SHAP value rankings to reconstruct simplified models that reduce computational cost while improving interpretability.
+4. Mortality Sensitivity Analysis: Perform sensitivity analysis by removing mortality-related proteins and reconstruct clocks.
+5. User-Specific Models and Webserver: Identify user-specific missing data patterns and build personalized, precise protein clocks with a web-based interface.
 ---
 
-## Features
-- **Organ Clock Prediction**: Build a robust organ aging clock using five-fold cross-validation with input data through a machine learning model.
-- **SHAP Value Analysis**: Calculate the importance of each feature in the model.  
-- **Simplified Model Reconstruction**: Build a simplified model by ranking features based on SHAP values and selecting the most important ones.  
-- **Demo Data**: Provide example data for users to test the code and model functionality.
+## **Key Features**
+
+- **Organ Clock Prediction**: Train organ-specific biological aging models using machine learning with five-fold cross-validation.
+- **SHAP Value Feature Analysis**: Compute and rank feature importance to explain model predictions.
+- **Simplified Model Reconstruction**: Construct leaner models by selecting top-ranked features based on SHAP values.
+- **Mortality Sensitivity Analysis**: Explore the impact of mortality-related proteins by excluding them in model reconstruction.
+- **Demo Data**: Provide example phenotype and protein data for easy testing of model functionality.
+- **Webserver Deployment**: Develop a web-based interface for user-specific clock generation and analysis.
 
 ---
 ## Project Structure
@@ -53,6 +57,63 @@ The project is organized as follows:
 ├── README.md                              # Project documentation and instructions
 
 ```
+## **Detailed Descriptions of Key Components**
+
+### **1. Data Directory (`data/`)**
+
+This folder contains example input files for testing and running the project:
+
+- **`demo.phenobaData.csv`**: Example phenotype data (e.g., biological ages for organs like liver, heart, etc.).
+- **`demo.protData.csv`**: Example protein feature data for model training.
+- **`FeatureImportance_Body_shap.xlsx`**: Example SHAP output file showcasing feature importance rankings.
+
+------
+
+### **2. Analysis Directory (`analysis/`)**
+
+This folder houses R scripts for statistical and enrichment analyses:
+
+- **`association.analysis.crosectional.r`**: Investigate associations between protein features and phenotypes in a cross-sectional manner.
+- **`functional.enrichment.r`**: Perform functional enrichment analysis for protein features.
+- **`subcellular.enrichment.r`**: Analyze the subcellular localization of proteins for enrichment studies.
+- **`tissue.specific.enrichment.r`**: Determine tissue-specific enrichment patterns of protein features.
+- **`extremeAger.identification.r`**: Identify individuals with extreme biological ages based on model predictions.
+- **`cox.analysis.disease.onset.r`**: Use Cox regression to examine the relationship between protein features and disease onset.
+- **`km.analysis.r`**: Perform Kaplan-Meier survival analysis to explore time-to-event data.
+- **`disease.prevalence.comparison.r`**: Compare disease prevalence across different population subgroups.
+
+------
+
+### **3. Plot Directory (`plot/`)**
+
+This folder contains R scripts for generating publication-quality plots:
+
+- **`fig1.r`**: Generate Figure 1.
+- **`fig2.r`**: Generate Figure 2.
+- **`fig3.r`**: Generate Figure 3.
+
+------
+
+### **4. Core Scripts**
+
+- **`01.poa.pipeline.ipynb`**:
+  - A Jupyter Notebook implementing the organ clock prediction pipeline.
+  - Includes pre-processing, model training, and evaluation using cross-validation.
+- **`02.shap.importance.ipynb`**:
+  - A Jupyter Notebook for calculating SHAP values to explain feature contributions.
+- **`03.reduced.model.r`**:
+  - An R script for reconstructing simplified models by selecting top-ranked features from SHAP values.
+- **`04.mortality.sensitive.poa.py`**:
+  - Python script for sensitivity analysis by excluding mortality-related proteins and rebuilding the organ clock.
+- **`05.webserver.r`**:
+  - R script to deploy a web-based application for generating user-specific protein clocks.
+
+------
+
+### **5. Dependency File**
+
+- `requirements.python.txt`
+
 
 ## Environment Requirements
 
