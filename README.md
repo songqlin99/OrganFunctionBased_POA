@@ -19,15 +19,10 @@ This project leverages a support vector machine model to construct an **organ cl
 - **Demo Data**: Provide example data for users to test the code and model functionality.
 
 ---
-
 ## Project Structure
 
 The project is organized as follows:
-
-## Project Structure
-
-The project is organized as follows:
-
+```
 ├── data/                                   # Directory containing input and demo data
 │   ├── demo.phenobaData.csv               # Example phenotype data file
 │   ├── demo.protData.csv                  # Example protein data file
