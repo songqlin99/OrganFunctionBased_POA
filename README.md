@@ -20,19 +20,41 @@ This project leverages a support vector machine model to construct an **organ cl
 
 ---
 
-## Project Structure  
+## Project Structure
 
-The main files and directory structure of the project are as follows:  
-```plaintext
-├── data/
-│   ├── demo.phenobaData.csv          # Example phenotype data file
-│   ├── demo.protData.csv        # Example protein data file
+The project is organized as follows:
+
+## Project Structure
+
+The project is organized as follows:
+
+├── data/                                   # Directory containing input and demo data
+│   ├── demo.phenobaData.csv               # Example phenotype data file
+│   ├── demo.protData.csv                  # Example protein data file
 │   ├── FeatureImportance_Body_shap.xlsx   # SHAP output demo for reduced models
+│
+├── analysis/                               # Directory for analysis scripts
+│   ├── association.analysis.crosectional.r    # Cross-sectional association analysis
+│   ├── functional.enrichment.r               # Functional enrichment analysis
+│   ├── subcellular.enrichment.r              # Subcellular enrichment analysis
+│   ├── tissue.specific.enrichment.r          # Tissue-specific enrichment analysis
+│   ├── extremeAger.identification.r          # Identification of extreme agers
+│   ├── km.analysis.r                         # Kaplan-Meier survival analysis
+│   ├── disease.prevalence.comparison.r       # Disease prevalence comparison
+│
+├── plot/                                  # Directory for figure generation scripts
+│   ├── fig1.r                             # Script for generating Figure 1
+│   ├── fig2.r                             # Script for generating Figure 2
+│   ├── fig3.r                             # Script for generating Figure 3
+│
 ├── 01.poa.pipeline.ipynb                  # Organ clock prediction model code
-├── 02.shap_importance.ipynb                  # Code for calculating SHAP values
+├── 02.shap.importance.ipynb               # Code for calculating SHAP values
 ├── 03.reduced.model.r                     # Code for constructing simplified models based on SHAP values
+├── 04.mortality.sensitive.poa.py          # Mortality-sensitive POA analysis script
+├── 05.webserver.r                         # Web server implementation for model deployment
+│
 ├── requirements.python.txt                # Python dependency list
-└── README.md                              # Project documentation
+├── README.md                              # Project documentation and instructions
 ```
 
 ## Environment Requirements
