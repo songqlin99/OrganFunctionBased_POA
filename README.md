@@ -39,7 +39,7 @@ The main files and directory structure of the project are as follows:
 
 The project requires the following Python environment and dependencies:
 
-- **Python Version**: 3.x  
+- **Python Version**: 3.9。x  
 - **Dependencies**:
   ```plaintext
   pandas>=1.0.0
