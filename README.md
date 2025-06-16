@@ -34,7 +34,6 @@ The project is organized as follows:
 │
 ├── analysis/                               # Directory for analysis scripts
 │   ├── association.analysis.crosectional.r    # Cross-sectional association analysis
-│   ├── functional.enrichment.r               # Functional enrichment analysis
 │   ├── subcellular.enrichment.r              # Subcellular enrichment analysis
 │   ├── tissue.specific.enrichment.r          # Tissue-specific enrichment analysis
 │   ├── extremeAger.identification.r          # Identification of extreme agers
@@ -73,7 +72,6 @@ This folder contains example input files for testing and running the project:
 This folder houses R scripts for statistical and enrichment analyses:
 
 - **`association.analysis.crosectional.r`**: Investigate associations between protein features and phenotypes in a cross-sectional manner.
-- **`functional.enrichment.r`**: Perform functional enrichment analysis for protein features.
 - **`subcellular.enrichment.r`**: Analyze the subcellular localization of proteins for enrichment studies.
 - **`tissue.specific.enrichment.r`**: Determine tissue-specific enrichment patterns of protein features.
 - **`extremeAger.identification.r`**: Identify individuals with extreme biological ages based on model predictions.
