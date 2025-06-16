@@ -146,10 +146,28 @@ The project also requires the following R environment and packages:
 
 #### Install Python Dependencies:
 ```shell
-for pkg in pandas numpy scikit-learn scipy tqdm shap joblib argparse; do pip show $pkg >/dev/null 2>&1 || pip install $pkg; done
-```
-```shell
-pip install pandas numpy scikit-learn scipy tqdm shap joblib argparse
+python3 -m pip install --upgrade pip && \
+for pkg in \
+  "pandas>=1.0.0" \
+  "numpy>=1.18.0" \
+  "scikit-learn>=0.24.0" \
+  "scipy>=1.4.0" \
+  "shap>=0.39.0" \
+  "tqdm>=4.60.0" \
+  "joblib>=1.0.0"
+do
+  # Extract package name for logging
+  pkg_name=$(echo $pkg | cut -d'>' -f1 | cut -d'=' -f1)
+
+  # Check if the package and version are already installed
+  if python3 -c "import pkg_resources; pkg_resources.require('$pkg')" 2>/dev/null; then
+    echo "$pkg_name is already installed and meets the version requirement."
+  else
+    echo "Installing $pkg..."
+    pip install "$pkg" && echo "Successfully installed $pkg." || echo "Failed to install $pkg."
+  fi
+done
+
 ```
 
 #### Install R Dependencies:
