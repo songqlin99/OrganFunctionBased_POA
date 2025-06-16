@@ -118,13 +118,13 @@ The project requires the following Python environment and dependencies:
 - **Python Version**: 3.9.x  
 - **Dependencies**:
   ```plaintext
-  pandas>=1.0.0
+  pandas>=2.2.0
   numpy>=1.18.0
-  scikit-learn>=0.24.0
+  scikit-learn>= 1.6.0
   scipy>=1.4.0
   shap>=0.39.0
   tqdm>=4.60.0
-  joblib>=1.0.0
+  joblib>=1.2.0
   ```
 
 The project also requires the following R environment and packages:
