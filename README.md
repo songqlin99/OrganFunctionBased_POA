@@ -142,6 +142,31 @@ The project also requires the following R environment and packages:
   MASS
   writexl
   ```
+### Installing Dependencies
+
+#### Install Python Dependencies:
+```shell
+pip install pandas numpy scikit-learn scipy tqdm shap joblib argparse
+```
+
+#### Install R Dependencies:
+
+Run the following code in R to install all required packages:
+
+```R
+# Install required R packages
+packages <- c("readxl", "glmnet", "leaps", "caret", "data.table", 
+              "dplyr", "tidyr", "MASS", "writexl")
+
+# Check and install missing packages
+installed_packages <- rownames(installed.packages())
+for (pkg in packages) {
+  if (!(pkg %in% installed_packages)) {
+    install.packages(pkg, dependencies = TRUE)
+  }
+}
+```
+
 
 ---
 ## Example Data Description
