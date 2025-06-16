@@ -47,8 +47,8 @@ The project is organized as follows:
 ├── 05.webserver.r                         # Web server implementation for model deployment
 │
 ├── plot/                                   # Directory containing plotting scripts
-│   ├── plot1.r                            # Example script for plotting phenotype data
-│   ├── plot2.r                            # Example script for generating enrichment plots
+│   ├── plot1.r                            # Example script for plotting heatmap
+│   ├── plot2.r                            # Example script for generating tissue specific/subcellular enrichment plots
 │   ├── plot3.r                            # Example script for Kaplan-Meier survival curves
 │
 ├── requirements.python.txt                # Python dependency list
