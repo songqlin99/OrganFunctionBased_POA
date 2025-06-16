@@ -49,8 +49,6 @@ The project is organized as follows:
 ├── 03.reduced.model.r                     # Code for constructing simplified models based on SHAP values
 ├── 04.mortality.sensitive.poa.ipynb       # Mortality-sensitive POA analysis code
 ├── 05.webserver.r                         # Webserver implementation for model deployment
-│
-├── requirements.python.txt                # Python dependency list
 ├── README.md                              # Project documentation and instructions
 
 ```
@@ -110,10 +108,6 @@ These scripts implement the main machine learning and statistical workflows in t
   - Deploys a web-based application for model deployment.
   - Allows users to upload protein data and receive organ clock predictions in real-time.
 
-### **4. Dependency File**
-
-- `requirements.python.txt`
-
 ------
 
 
@@ -148,29 +142,6 @@ The project also requires the following R environment and packages:
   MASS
   writexl
   ```
-
-### Installing Dependencies
-
-#### Install Python Dependencies:
-```bash
-pip install -r requirements.python.txt
-```
-
-#### Install R Dependencies:
-Run the following code in R to install all required packages:
-```R
-# Install required R packages
-packages <- c("readxl", "glmnet", "leaps", "caret", "data.table", 
-              "dplyr", "tidyr", "MASS", "writexl")
-
-# Check and install missing packages
-installed_packages <- rownames(installed.packages())
-for (pkg in packages) {
-  if (!(pkg %in% installed_packages)) {
-    install.packages(pkg, dependencies = TRUE)
-  }
-}
-```
 
 ---
 ## Example Data Description
@@ -312,7 +283,7 @@ for (pkg in packages) {
     Rscript 05.webserver.r \
       --userdata userdata.csv \
       --ukbbprot ukbb.prot.data.csv \
-      --ukbbba ukbb.phenoBA.data \
+      --ukbbba ukbb.phenoBA.data.csv \
       --sampleid 1 \
       --protein_from_column 7 \
       --protein_end_column 606 \
