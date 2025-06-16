@@ -41,11 +41,6 @@ The project is organized as follows:
 │   ├── cox.analysis.disease.onset.r          # Cox regression analysis script for disease onset
 │   ├── km.analysis.r                         # Kaplan-Meier survival analysis
 │
-├── plot/                                  # Directory for figure generation scripts
-│   ├── fig1.r                             # Script for generating Figure 1
-│   ├── fig2.r                             # Script for generating Figure 2
-│   ├── fig3.r                             # Script for generating Figure 3
-│
 ├── 01.poa.pipeline.ipynb                  # Organ clock prediction model code
 ├── 02.shap.importance.ipynb               # Code for calculating SHAP values
 ├── 03.reduced.model.r                     # Code for constructing simplified models based on SHAP values
@@ -82,17 +77,7 @@ This folder houses R scripts for statistical and enrichment analyses:
 
 ------
 
-### **3. Plot Directory (`plot/`)**
-
-This folder contains R scripts for generating publication-quality plots:
-
-- **`fig1.r`**: Generate Figure 1.
-- **`fig2.r`**: Generate Figure 2.
-- **`fig3.r`**: Generate Figure 3.
-
-------
-
-### **4. Core Scripts**
+### **3. Core Scripts**
 
 - **`01.poa.pipeline.ipynb`**:
   - A Jupyter Notebook implementing the organ clock prediction pipeline.
@@ -108,7 +93,7 @@ This folder contains R scripts for generating publication-quality plots:
 
 ------
 
-### **5. Dependency File**
+### **4. Dependency File**
 
 - `requirements.python.txt`
 
