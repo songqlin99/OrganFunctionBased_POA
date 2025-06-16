@@ -20,7 +20,7 @@ This project leverages a support vector machine model to construct an **organ cl
 - **Simplified Model Reconstruction**: Construct leaner models by selecting top-ranked features based on SHAP values.
 - **Mortality Sensitivity Analysis**: Explore the impact of mortality-related proteins by excluding them in model reconstruction.
 - **Webserver Deployment**: Develop a web-based interface for user-specific clock generation and analysis.
-- **Demo Data**: Provide example phenotype and protein data for easy testing of model functionality.
+- **Data**: Provide examples easy testing of model functionality.
 
 ---
 ## Project Structure
