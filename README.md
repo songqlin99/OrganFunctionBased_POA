@@ -47,6 +47,11 @@ The project is organized as follows:
 ├── 04.mortality.sensitive.poa.py          # Mortality-sensitive POA analysis script
 ├── 05.webserver.r                         # Web server implementation for model deployment
 │
+├── plot/                                   # Directory containing plotting scripts
+│   ├── plot1.r                            # Example script for plotting phenotype data
+│   ├── plot2.r                            # Example script for generating enrichment plots
+│   ├── plot3.r                            # Example script for Kaplan-Meier survival curves
+│
 ├── requirements.python.txt                # Python dependency list
 ├── README.md                              # Project documentation and instructions
 
@@ -93,7 +98,17 @@ This folder houses R scripts for statistical and enrichment analyses:
 
 ------
 
-### **4. Dependency File**
+### **4. Plot Directory (`plot/`)**
+
+This folder contains R scripts for generating visualizations:
+
+- **`plot1.r`**: Generates plots for phenotype data, such as scatter plots or distribution graphs.
+- **`plot2.r`**: Creates enrichment plots, including bar charts and bubble plots.
+- **`plot3.r`**: Produces Kaplan-Meier survival curves for time-to-event analysis.
+  
+------
+
+### **5. Dependency File**
 
 - `requirements.python.txt`
 
@@ -142,7 +157,7 @@ Run the following code in R to install all required packages:
 ```R
 # Install required R packages
 packages <- c("readxl", "glmnet", "leaps", "caret", "data.table", 
-              "dplyr", "tidyr", "MASS", "writexl")
+              "dplyr", "tidyr", "MASS", "writexl"，"ggplot2","clusterProfiler", "ReactomePA", "org.Hs.eg.db")
 
 # Check and install missing packages
 installed_packages <- rownames(installed.packages())
