@@ -146,6 +146,9 @@ The project also requires the following R environment and packages:
 
 #### Install Python Dependencies:
 ```shell
+for pkg in pandas numpy scikit-learn scipy tqdm shap joblib argparse; do pip show $pkg >/dev/null 2>&1 || pip install $pkg; done
+```
+```shell
 pip install pandas numpy scikit-learn scipy tqdm shap joblib argparse
 ```
 
