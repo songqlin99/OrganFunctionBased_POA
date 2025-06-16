@@ -50,6 +50,7 @@ The project is organized as follows:
 │   ├── plot1.r                            # Example script for plotting heatmap
 │   ├── plot2.r                            # Example script for generating tissue specific/subcellular enrichment plots
 │   ├── plot3.r                            # Example script for Kaplan-Meier survival curves
+│   ├── plot4.r                            # Example script for forest plot
 │
 ├── requirements.python.txt                # Python dependency list
 ├── README.md                              # Project documentation and instructions
