@@ -40,7 +40,6 @@ The project is organized as follows:
 │   ├── extremeAger.identification.r          # Identification of extreme agers
 │   ├── cox.analysis.disease.onset.r          # Cox regression analysis script for disease onset
 │   ├── km.analysis.r                         # Kaplan-Meier survival analysis
-│   ├── disease.prevalence.comparison.r       # Disease prevalence comparison
 │
 ├── plot/                                  # Directory for figure generation scripts
 │   ├── fig1.r                             # Script for generating Figure 1
@@ -80,7 +79,6 @@ This folder houses R scripts for statistical and enrichment analyses:
 - **`extremeAger.identification.r`**: Identify individuals with extreme biological ages based on model predictions.
 - **`cox.analysis.disease.onset.r`**: Use Cox regression to examine the relationship between protein features and disease onset.
 - **`km.analysis.r`**: Perform Kaplan-Meier survival analysis to explore time-to-event data.
-- **`disease.prevalence.comparison.r`**: Compare disease prevalence across different population subgroups.
 
 ------
 
