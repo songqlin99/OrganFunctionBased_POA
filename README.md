@@ -41,7 +41,7 @@ The project is organized as follows:
 ├── 01.poa.pipeline.ipynb                  # Organ clock prediction model code
 ├── 02.shap.importance.ipynb               # Code for calculating SHAP values
 ├── 03.reduced.model.r                     # Code for constructing simplified models based on SHAP values
-├── 04.mortality.sensitive.poa.py          # Mortality-sensitive POA analysis script
+├── 04.mortality.sensitive.poa.ipynb       # Mortality-sensitive POA analysis code
 ├── 05.webserver.r                         # Web server implementation for model deployment
 │
 ├── requirements.python.txt                # Python dependency list
