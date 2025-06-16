@@ -30,19 +30,25 @@ The project is organized as follows:
 ├── data/                                   # Directory containing input and demo data
 │   ├── demo.phenobaData.csv               # Example phenotype data file
 │   ├── demo.protData.csv                  # Example protein data file
-│   ├── FeatureImportance_Body_shap.xlsx   # SHAP output demo for reduced models
+│   ├── demo.disease.onset.poa.csv         # Example longitudinal data with POA-based Gaps 
+│   ├── demo.all.cros.data.csv             # Example cross-sectional data with POA-based Gaps
+│   ├── demo.extreme.ager.csv              # Example longitudinal data with POA-based Age Type
+│   ├── death.prot.name.xlsx               # Mortality-related protein names file
+│   ├── Body_POA.joblib                    # Pre-trained Body POA model (example model)
+│   ├── FeatureImportance_Body_shap.xlsx   # SHAP output demo showcasing feature importance
+│   ├── best_params.joblib                 # Stores model-specific parameters for each organ (pre-tuned)
 │
 ├── analysis/                               # Directory for analysis scripts
 │   ├── association.analysis.crosectional.r    # Cross-sectional association analysis
 │   ├── extremeAger.identification.r          # Identification of extreme agers
-│   ├── cox.analysis.disease.onset.r          # Cox regression analysis script for disease onset
+│   ├── cox.analysis.disease.onset.r          # Cox regression analysis for disease onset
 │   ├── km.analysis.r                         # Kaplan-Meier survival analysis
 │
 ├── 01.poa.pipeline.ipynb                  # Organ clock prediction model code
 ├── 02.shap.importance.ipynb               # Code for calculating SHAP values
 ├── 03.reduced.model.r                     # Code for constructing simplified models based on SHAP values
 ├── 04.mortality.sensitive.poa.ipynb       # Mortality-sensitive POA analysis code
-├── 05.webserver.r                         # Web server implementation for model deployment
+├── 05.webserver.r                         # Webserver implementation for model deployment
 │
 ├── requirements.python.txt                # Python dependency list
 ├── README.md                              # Project documentation and instructions
@@ -52,44 +58,63 @@ The project is organized as follows:
 
 ### **1. Data Directory (`data/`)**
 
-This folder contains example input files for testing and running the project:
+This folder contains all input, demo, and supporting data files required for testing, training, and analysis. Each file is briefly described below:
 
-- **`demo.phenobaData.csv`**: Example phenotype data (e.g., biological ages for organs like liver, heart, etc.).
-- **`demo.protData.csv`**: Example protein feature data for model training.
-- **`FeatureImportance_Body_shap.xlsx`**: Example SHAP output file showcasing feature importance rankings.
-
+- **`demo.phenobaData.csv`**: Example phenotype data. Contains biological age data for various organs like liver, heart, and kidney, which can be used for training and testing models.
+- **`demo.protData.csv`**: Example protein feature data. Includes protein expression levels used as features in model training and prediction.
+- **`demo.disease.onset.poa.csv`**: A longitudinal dataset containing POA (Phenotype of Aging)-based gaps. Used for tracking health trajectories over time.
+- **`demo.all.cros.data.csv`**: A cross-sectional dataset with POA-based gaps. Used for examining static relationships between proteins and phenotypes.
+- **`demo.extreme.ager.csv`**: A longitudinal dataset identifying extreme agers based on POA analysis.
+- **`death.prot.name.xlsx`**: A list of mortality-related protein names. Used for sensitivity analyses to exclude mortality-related proteins from models.
+- **`Body_POA.joblib`**: A pre-trained model for predicting Body POA (Phenotype of Aging). This file is provided as an example for reuse.
+- **`FeatureImportance_Body_shap.xlsx`**: SHAP (SHapley Additive exPlanations) output file. Demonstrates feature importance rankings for reduced models based on SHAP values.
+- **`best_params.joblib`**: Example hyperparameters data. Typically used to load the optimal configuration for mortality sensitive poa models in subsequent steps. This file is provided as an example for reuse.
 ------
 
 ### **2. Analysis Directory (`analysis/`)**
 
-This folder houses R scripts for statistical and enrichment analyses:
+This folder contains R scripts for statistical and enrichment analyses. These scripts focus on specific research questions and methods:
 
-- **`association.analysis.crosectional.r`**: Investigate associations between protein features and phenotypes in a cross-sectional manner.
-- **`cox.analysis.disease.onset.r`**: Use Cox regression to examine the relationship between protein features and disease onset.
-- **`extremeAger.identification.r`**: Identify individuals with extreme biological ages based on model predictions.
-- **`km.analysis.r`**: Perform Kaplan-Meier survival analysis to explore time-to-event data.
+- **`association.analysis.crosectional.r`**:
+  - Analyzes cross-sectional associations between protein features and phenotypes.
+  - Example: Investigating whether specific proteins correlate with biological age in a static dataset.
+- **`extremeAger.identification.r`**:
+  - Identifies extreme agers, individuals with significantly lower biological age compared to their chronological age.
+  - Example: Identifying the top 5% of individuals classified as extreme agers.
+- **`cox.analysis.disease.onset.r`**:
+  - Performs Cox regression analysis to examine the relationship between protein features and disease onset.
+  - Example: Determining whether specific proteins predict the time to the onset of diseases like diabetes or cardiovascular conditions.
+- **`km.analysis.r`**:
+  - Conducts Kaplan-Meier survival analysis for time-to-event data.
+  - Example: Comparing survival probabilities between groups with high and low protein expression levels.
 
 ------
 
 ### **3. Core Scripts**
 
-- **`01.poa.pipeline.ipynb`**:
-  - A Jupyter Notebook implementing the organ clock prediction pipeline.
-  - Includes pre-processing, model training, and evaluation using cross-validation.
-- **`02.shap.importance.ipynb`**:
-  - A Jupyter Notebook for calculating SHAP values to explain feature contributions.
-- **`03.reduced.model.r`**:
-  - An R script for reconstructing simplified models by selecting top-ranked features from SHAP values.
-- **`04.mortality.sensitive.poa.py`**:
-  - Python script for sensitivity analysis by excluding mortality-related proteins and rebuilding the organ clock.
-- **`05.webserver.r`**:
-  - R script to deploy a web-based application for generating user-specific protein clocks.
+These scripts implement the main machine learning and statistical workflows in the project.
 
-------
+- **`01.poa.pipeline.ipynb`**:
+  - Implements the organ clock prediction pipeline.
+  - Includes data preprocessing, feature selection, model training (e.g., regression or machine learning models), and evaluation using cross-validation.
+- **`02.shap.importance.ipynb`**:
+  - Calculates SHAP values to explain feature contributions in trained models.
+  - Outputs feature importance rankings for interpreting and visualizing results.
+- **`03.reduced.model.r`**:
+  - Constructs simplified models by selecting top-ranked features based on SHAP importance values.
+  - Example: Reducing a model from 1000 features to the top 50 most important features.
+- **`04.mortality.sensitive.poa.ipynb`**:
+  - Performs sensitivity analysis for mortality-related proteins.
+  - Example: Rebuilding organ clock predictions while excluding mortality-related proteins to evaluate their impact on the model.
+- **`05.webserver.r`**:
+  - Deploys a web-based application for model deployment.
+  - Allows users to upload protein data and receive organ clock predictions in real-time.
 
 ### **4. Dependency File**
 
 - `requirements.python.txt`
+
+------
 
 
 ## Environment Requirements
@@ -174,9 +199,9 @@ for (pkg in packages) {
    - **Description**:
      - `Protein1`, `Protein2`, etc., are input features.
      - `eid` is the sample ID.
-
+        
 3. **`FeatureImportance_Body_shap.xlsx`**:
-   - Results generated by `02.shap_importance.ipynb`, used as input parameters for `03.reduced.model.r`.
+   - This file contains SHAP (SHapley Additive exPlanations) results generated by `02.shap_importance.ipynb`, which are used as input parameters for building simplified models in `03.reduced.model.r`.
    - Data format:
       | Feature   | Importance   |
       |-----------|--------------|
@@ -185,10 +210,36 @@ for (pkg in packages) {
       | Protein3  | 0.197400011  |
       | Protein4  | 0.192345947  |
       | Protein5  | 0.190052803  |
+     
+   - **Description**: Importance: SHAP value indicating the contribution of the feature to the prediction. Higher values represent greater importance.
 
+4. **`death.prot.name.xlsx`**:
+   - Description: This file contains a list of proteins related to mortality. It is used as input for sensitivity analysis in `04.mortality.sensitive.poa.ipynb`.
+   - Data format:
+      | ProteinNames |
+      |--------------|
+      | Protein1     |
+      | Protein2     |
+      | Protein3     |
+      | Protein4     |
+      | Protein5     |
 
+5. **`demo.disease.onset.poa.csv`**:
+   - Description: This file contains individual-level data, including age, sex, ethnicity, POA-based gaps, disease onset information, and disease-survival time, which can be used for longitudinal analyses, such as Cox regression and time-to-event modeling and extreme agers identification.
+       
+6. **`demo.all.cros.data.csv`**:
+   - Description: This file contains individual-level cross-sectional data, including age, sex, ethnicity, POA-based gaps, and health status at a single time point which can be used for exploring static relationships between protein features and health status
+  
+7. **`demo.extreme.ager.csv`**:
+   - Description: This file contains individual-level data for age type. It includes age, sex, ethnicity, POA-based gaps, disease onset information, and disease-survival time, which can be used in `km analysis.r`.
+     
+8. **`Body_POA.joblib`**:
+   - Description: This file contains a pre-trained body-POA model. To save time, a pre-trained model is provided as the output of `01.poa.pipeline.ipynb` and serves as the input for `02.shap.importance.ipynb`.
+  
+9. **`best_params.joblib`**:
+   - Description: This file contains the best hyperparameters identified during model tuning in `01.poa.pipeline.ipynb`. It serves as the input for subsequent analyses, including sensitivity analysis in `04.mortality.sensitive.poa.ipynb`.
+     
 ---
-
 ## Usage Guide
 
 ### 1. Organ Clock Prediction Model
@@ -228,12 +279,58 @@ for (pkg in packages) {
   - Metrics for the Reduced POA Model.  
   - The protein list included in the Reduced Model.
 
+### 4. Sensitive Analysis for Information Gain from Proteins
+
+- **Load Model and Data**:  
+  - **Data**:
+  - Protein data: `demo.protData.csv` (protein features for input).
+  - Phenotype data: `demo.phenobaData.csv` (target variables for prediction).
+  - Mortality-related proteins: `death.prot.name.xlsx` (to identify proteins for exclusion)
+  - Pre-tuned hyperparameters: `best_params.joblib` 
+
+- **Output**:  
+  - Predicted organ clock values by the Mortality Reduced Model.  
+  - Metrics for the Mortality Reduced POA Model.  
+
+### 5. Customized POA Model Provided for Users via Webserver
+
+- **Data**:
+  - Training set: `ukbb.prot.data` (protein features for input).
+  - Training target: `ukbb.phenoBA.data`  (target variables for prediction).
+  - User-Provided Data: Individual-level protein expression data uploaded by users (must follow a pre-defined format)
+
+- **Process**:
+  - User Data Quality Control: The system compares the proteins in the user-provided dataset with those present in the `ukbb.prot.data` and then follow the same QC steps with POA model.
+  - Model Training: The webserver dynamically retrains the POA model using the user's protein matched data in ukbb dataset.
+  - Prediction：The re-trained POA model is applied to the user-provided protein data to generate organ-specific biological age predictions.
+   
+- **Output**:
+  - Predicted Biological Ages.  
+
+- **Usage Example**:
+    ```shell
+    Rscript 05.webserver.r \
+      --userdata userdata.csv \
+      --ukbbprot ukbb.prot.data.csv \
+      --ukbbba ukbb.phenoBA.data \
+      --sampleid 1 \
+      --protein_from_column 7 \
+      --protein_end_column 606 \
+      --region_column 5 \
+      --sex_column 2 \
+      --precise_qc NO \
+      --output_prediction poa_body_organ_pred.csv \
+      --output_statistics poa_body_organ_stats.xlsx
+    ```
+
+
 ---
 
 
 ### Frequently Asked Questions (FAQ)
 
 **Q1: Can the example data be replaced with custom data?**  
+
 Yes, you can replace `demo*_data.csv` with your own data, but you need to ensure that the data format is consistent.
 
 **Q2: How can I improve the performance of the reduced model?**  
