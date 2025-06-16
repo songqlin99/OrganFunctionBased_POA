@@ -136,7 +136,7 @@ Run the following code in R to install all required packages:
 ```R
 # Install required R packages
 packages <- c("readxl", "glmnet", "leaps", "caret", "data.table", 
-              "dplyr", "tidyr", "MASS", "writexl"，"ggplot2","clusterProfiler", "ReactomePA", "org.Hs.eg.db")
+              "dplyr", "tidyr", "MASS", "writexl")
 
 # Check and install missing packages
 installed_packages <- rownames(installed.packages())
