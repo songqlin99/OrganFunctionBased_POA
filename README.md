@@ -120,10 +120,10 @@ The project requires the following Python environment and dependencies:
   ```plaintext
   pandas>=2.2.0
   numpy>=1.18.0
-  scikit-learn>= 1.6.0
-  scipy>=1.4.0
-  shap>=0.39.0
-  tqdm>=4.60.0
+  scikit-learn>= 1.6.1
+  scipy>=1.10.1
+  shap>=0.45.0
+  tqdm>=4.66.0
   joblib>=1.2.0
   ```
 
