@@ -34,8 +34,6 @@ The project is organized as follows:
 │
 ├── analysis/                               # Directory for analysis scripts
 │   ├── association.analysis.crosectional.r    # Cross-sectional association analysis
-│   ├── subcellular.enrichment.r              # Subcellular enrichment analysis
-│   ├── tissue.specific.enrichment.r          # Tissue-specific enrichment analysis
 │   ├── extremeAger.identification.r          # Identification of extreme agers
 │   ├── cox.analysis.disease.onset.r          # Cox regression analysis script for disease onset
 │   ├── km.analysis.r                         # Kaplan-Meier survival analysis
@@ -45,12 +43,6 @@ The project is organized as follows:
 ├── 03.reduced.model.r                     # Code for constructing simplified models based on SHAP values
 ├── 04.mortality.sensitive.poa.py          # Mortality-sensitive POA analysis script
 ├── 05.webserver.r                         # Web server implementation for model deployment
-│
-├── plot/                                   # Directory containing plotting scripts
-│   ├── plot1.r                            # Example script for plotting heatmap
-│   ├── plot2.r                            # Example script for generating tissue specific/subcellular enrichment plots
-│   ├── plot3.r                            # Example script for Kaplan-Meier survival curves
-│   ├── plot4.r                            # Example script for forest plot
 │
 ├── requirements.python.txt                # Python dependency list
 ├── README.md                              # Project documentation and instructions
@@ -73,10 +65,8 @@ This folder contains example input files for testing and running the project:
 This folder houses R scripts for statistical and enrichment analyses:
 
 - **`association.analysis.crosectional.r`**: Investigate associations between protein features and phenotypes in a cross-sectional manner.
-- **`subcellular.enrichment.r`**: Analyze the subcellular localization of proteins for enrichment studies.
-- **`tissue.specific.enrichment.r`**: Determine tissue-specific enrichment patterns of protein features.
-- **`extremeAger.identification.r`**: Identify individuals with extreme biological ages based on model predictions.
 - **`cox.analysis.disease.onset.r`**: Use Cox regression to examine the relationship between protein features and disease onset.
+- **`extremeAger.identification.r`**: Identify individuals with extreme biological ages based on model predictions.
 - **`km.analysis.r`**: Perform Kaplan-Meier survival analysis to explore time-to-event data.
 
 ------
@@ -97,17 +87,7 @@ This folder houses R scripts for statistical and enrichment analyses:
 
 ------
 
-### **4. Plot Directory (`plot/`)**
-
-This folder contains R scripts for generating visualizations:
-
-- **`plot1.r`**: Generates plots for phenotype data, such as scatter plots or distribution graphs.
-- **`plot2.r`**: Creates enrichment plots, including bar charts and bubble plots.
-- **`plot3.r`**: Produces Kaplan-Meier survival curves for time-to-event analysis.
-  
-------
-
-### **5. Dependency File**
+### **4. Dependency File**
 
 - `requirements.python.txt`
 
