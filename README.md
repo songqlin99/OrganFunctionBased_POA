@@ -307,7 +307,6 @@ for (pkg in packages) {
 ### 4. Sensitive Analysis for Information Gain from Proteins
 
 - **Load Model and Data**:  
-  - **Data**:
   - Protein data: `demo.protData.csv` (protein features for input).
   - Phenotype data: `demo.phenobaData.csv` (target variables for prediction).
   - Mortality-related proteins: `death.prot.name.xlsx` (to identify proteins for exclusion,already provided in the dataset for convenient use)
