@@ -190,7 +190,7 @@ for (pkg in packages) {
 ### Example Data Files
 
 1. **`demo.phenobaData.csv`**:
-   - Raw input data for organ clock prediction.
+   - Raw input data for organ clock prediction. **Here we selected 500 samples for demo testing.**
    - Data format:
       | eid  | Body   | Cardiovascular | Hepatic | Immune | Metabolic | Musculoskeletal | Pulmonary | Renal   |
       |------|--------|----------------|---------|--------|-----------|------------------|-----------|---------|
@@ -202,7 +202,7 @@ for (pkg in packages) {
      - `eid` is the sample ID.
 
 2. **`demo.protData.csv`**:
-   - Raw input data for organ clock prediction.
+   - Raw input data for organ clock prediction. **Here we selected 500 samples for demo testing.**
    - Data format:
       | eid  | Protein1 | Protein2 | Protein3 |
       |------|----------|----------|----------|
@@ -239,12 +239,15 @@ for (pkg in packages) {
 
 5. **`demo.disease.onset.poa.csv`**:
    - Description: This file contains individual-level data, including age, sex, ethnicity, POA-based gaps, disease onset information, and disease-survival time, which can be used for longitudinal analyses, such as Cox regression and time-to-event modeling and extreme agers identification.
+   - **Here we selected 1000 samples for demo testing.**
        
 6. **`demo.all.cros.data.csv`**:
-   - Description: This file contains individual-level cross-sectional data, including age, sex, ethnicity, POA-based gaps, and health status at a single time point which can be used for exploring static relationships between protein features and health status
+   - Description: This file contains individual-level cross-sectional data, including age, sex, ethnicity, POA-based gaps, and health status at a single time point which can be used for exploring static relationships between protein features and health status.
+   - **Here we selected 1000 samples for demo testing.**
   
 7. **`demo.extreme.ager.csv`**:
    - Description: This file contains individual-level data for age type. It includes age, sex, ethnicity, POA-based gaps, disease onset information, and disease-survival time, which can be used in `km analysis.r`.
+   - **Here we selected 1000 samples for demo testing.**
      
 8. **`Body_POA.joblib`**:
    - Description: This file contains a pre-trained body-POA model. To save time, a pre-trained model is provided as the output of `01.poa.pipeline.ipynb` and serves as the input for `02.shap.importance.ipynb`.
@@ -254,6 +257,7 @@ for (pkg in packages) {
 
 10. **`demo.user.data.csv `**:
    - Description: This file offers example user's data for web-server testing.
+   - **Here we simulated 100 samples for model testing.**
      
 ---
 ## Usage Guide
