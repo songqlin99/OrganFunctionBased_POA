@@ -57,7 +57,7 @@ fit_glm_and_extract <- function(data, Status, organGap, cov) {
 rm(list = ls()); gc()
 
 # Load dataset
-alldata <- fread('./data/demo.all.cros.data.csv')
+alldata <- fread('../data/demo.all.cros.data.csv')
 
 # Convert data formats
 numVars0 <- c('age', 'townsend', 'AgingIndicators1', 'AgingIndicators2', 'AgingIndicators3')
