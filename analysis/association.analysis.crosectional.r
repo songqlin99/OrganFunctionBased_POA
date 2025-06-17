@@ -54,8 +54,6 @@ fit_glm_and_extract <- function(data, Status, organGap, cov) {
   return(coef_info)
 }
 
-rm(list = ls()); gc()
-
 # Load dataset
 alldata <- fread('../data/demo.all.cros.data.csv')
 
