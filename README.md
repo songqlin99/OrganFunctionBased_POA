@@ -133,7 +133,7 @@ The project requires the following Python environment and dependencies:
 
 The project also requires the following R environment and packages:
 
-- **R Version: 4.x**
+- **R Version: 4.1.x**
 - **Packages**:
   ```plaintext
   readxl
