@@ -52,6 +52,7 @@ The project is organized as follows:
 ├── 05.run.web.pipe.sh                     # Shell script to run `05.retraining.poa.for.web.r`
 │   ├──  05.retraining.poa.for.web.r       # R script for retraining the POA model for web deployment
 ├── README.md                              # Project documentation and instructions
+├── requirements.txt                       # Python dependencies list
 
 ```
 ## **Detailed Descriptions of Key Components**
@@ -143,6 +144,14 @@ The project also requires the following R environment and packages:
 ### Installing Dependencies
 
 #### Install Python Dependencies:
+
+For your convinient use
+```shell
+pip install -r requirements.txt
+```
+
+OR
+
 ```shell
 for pkg in pandas numpy scikit-learn scipy tqdm shap joblib argparse; do
   # Check if the package is already installed
