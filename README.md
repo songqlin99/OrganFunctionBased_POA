@@ -319,6 +319,7 @@ for (pkg in packages) {
     
 - **Details**:
     https://www.biosino.org/poa/index
+    The website is already publicly available. If you encounter any issues accessing the site, please contact our technical support at **honor@picb.ac.cn**.
 
 - **Note**:
   **Due to UKBB data restrictions, we are unable to provide the complete individual-level dataset. The training set used in this example is for demonstration purposes only. Final results should be based on the web server.**
