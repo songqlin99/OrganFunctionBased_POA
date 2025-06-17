@@ -130,7 +130,7 @@ bootstrap_cox_analysis <- function(rdata, bags, numcovs, fctcovs, disease_group,
 
 
 # Load the dataset
-alldata <- fread('./data/demo.disease.onset.poa.csv')
+alldata <- fread('./demo.disease.onset.poa.csv')
 # Define disease groups and organ gap variables
 disease.group <- c('Mortality','Disease1','Disease2','Disease3')
 organ <- c('Body','Cardiovascular','Hepatic','Immune','Metabolic','Musculoskeletal','Pulmonary','Renal')
