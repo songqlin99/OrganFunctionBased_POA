@@ -10,5 +10,5 @@ Rscript 05.retraining.poa.for.web.r \
   --region_column 5 \
   --sex_column 2 \
   --precise_qc no \
-  --output_prediction ./out/poa_body_organ_pred.csv \
-  --output_statistics ./out/poa_body_organ_stats.xlsx
+  --output_prediction ./output/poa_body_organ_pred.csv \
+  --output_statistics ./output/poa_body_organ_stats.xlsx
