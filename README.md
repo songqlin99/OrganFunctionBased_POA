@@ -60,7 +60,7 @@ The project is organized as follows:
 
 This folder contains all input, demo, and supporting data files required for testing, training, and analysis. Each file is briefly described below:
 
-- **`demo.phenobaData.csv`**: Example phenotype data. Contains biological age data for various organs like liver, heart, and kidney, which can be used for training and testing models.
+- **`demo.phenobaData.csv`**: Example phenotype data. Contains biological age data for various organs like liver, kidney and ..., which can be used for training and testing models.
 - **`demo.protData.csv`**: Example protein feature data. Includes protein expression levels used as features in model training and prediction.
 - **`demo.disease.onset.poa.csv`**: A longitudinal dataset containing POA (Phenotype of Aging)-based gaps. Used for tracking health trajectories over time.
 - **`demo.all.cros.data.csv`**: A cross-sectional dataset with POA-based gaps. Used for examining static relationships between proteins and phenotypes.
@@ -69,6 +69,7 @@ This folder contains all input, demo, and supporting data files required for tes
 - **`Body_POA.joblib`**: A pre-trained model for predicting Body POA (Phenotype of Aging). This file is provided as an example for reuse.
 - **`FeatureImportance_Body_shap.xlsx`**: SHAP (SHapley Additive exPlanations) output file. Demonstrates feature importance rankings for reduced models based on SHAP values.
 - **`best_params.joblib`**: Example hyperparameters data. Typically used to load the optimal configuration for mortality sensitive poa models in subsequent steps. This file is provided as an example for reuse.
+- **`demo.user.data.csv`**: Example user data for webserver prediction. Contains sample information and protein data.
 ------
 
 ### **2. Analysis Directory (`analysis/`)**
