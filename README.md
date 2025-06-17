@@ -95,17 +95,25 @@ These scripts implement the main machine learning and statistical workflows in t
 - **`01.poa.pipeline.ipynb`**:
   - Implements the organ clock prediction pipeline.
   - Includes data preprocessing, feature selection, model training, and evaluation using cross-validation.
+  - This notebook is designed to be run step-by-step in a Jupyter Notebook environment.
 - **`02.shap.importance.ipynb`**:
   - Calculates SHAP values to explain feature contributions in trained models.
+  - This notebook is designed to be run step-by-step in a Jupyter Notebook environment.
+
 - **`03.reduced.model.r`**:
   - Constructs simplified models by selecting top-ranked features based on SHAP importance values.
   - Example: Reducing a model from 1000+ features to some important features.
+  - This R code can be easily executed using the Rscript command or copied and pasted into the R command line for interactive execution.
+    
 - **`04.mortality.sensitive.poa.ipynb`**:
   - Performs sensitivity analysis for mortality-related proteins.
   - Example: Rebuilding organ clock predictions while excluding mortality-related proteins to evaluate their impact on the model.
+  - This notebook is designed to be run step-by-step in a Jupyter Notebook environment.
+    
 - **`05.run.web.pipe.sh`**:
   - Deploys a web-based application for model deployment.
   - Allows users to upload protein data and receive organ clock predictions in real-time.
+  - Ensure the script has executable permissions (chmod +x 05.run.web.pipe.sh) and run it directly from the command line.
 
 ------
 
