@@ -77,17 +77,13 @@ This folder contains all input, demo, and supporting data files required for tes
 This folder contains R scripts for statistical and enrichment analyses. These scripts focus on specific research questions and methods:
 
 - **`association.analysis.crosectional.r`**:
-  - Analyzes cross-sectional associations between protein features and phenotypes.
-  - Example: Investigating whether specific proteins correlate with biological age in a static dataset.
+  - Analyzes cross-sectional associations between POA-based Gaps and phenotypes.
 - **`extremeAger.identification.r`**:
-  - Identifies extreme agers, individuals with significantly lower biological age compared to their chronological age.
-  - Example: Identifying the top 5% of individuals classified as extreme agers.
+  - Identifies extreme agers, individuals with significantly lower or higher biological age compared to their chronological age.
 - **`cox.analysis.disease.onset.r`**:
-  - Performs Cox regression analysis to examine the relationship between protein features and disease onset.
-  - Example: Determining whether specific proteins predict the time to the onset of diseases like diabetes or cardiovascular conditions.
+  - Performs Cox regression analysis to examine the relationship between POA-based Gaps and disease onset.
 - **`km.analysis.r`**:
   - Conducts Kaplan-Meier survival analysis for time-to-event data.
-  - Example: Comparing survival probabilities between groups with high and low protein expression levels.
 
 ------
 
@@ -97,20 +93,18 @@ These scripts implement the main machine learning and statistical workflows in t
 
 - **`01.poa.pipeline.ipynb`**:
   - Implements the organ clock prediction pipeline.
-  - Includes data preprocessing, feature selection, model training (e.g., regression or machine learning models), and evaluation using cross-validation.
+  - Includes data preprocessing, feature selection, model training, and evaluation using cross-validation.
 - **`02.shap.importance.ipynb`**:
   - Calculates SHAP values to explain feature contributions in trained models.
-  - Outputs feature importance rankings for interpreting and visualizing results.
 - **`03.reduced.model.r`**:
   - Constructs simplified models by selecting top-ranked features based on SHAP importance values.
-  - Example: Reducing a model from 1000 features to the top 50 most important features.
+  - Example: Reducing a model from 1000+ features to some important features.
 - **`04.mortality.sensitive.poa.ipynb`**:
   - Performs sensitivity analysis for mortality-related proteins.
   - Example: Rebuilding organ clock predictions while excluding mortality-related proteins to evaluate their impact on the model.
 - **`05.run.web.pipe.sh`**:
   - Deploys a web-based application for model deployment.
   - Allows users to upload protein data and receive organ clock predictions in real-time.
-  - 
 
 ------
 
@@ -133,7 +127,7 @@ The project requires the following Python environment and dependencies:
 
 The project also requires the following R environment and packages:
 
-- **R Version: 4.1.x**
+- **R Version: 4.x**
 - **Packages**:
   ```plaintext
   readxl
@@ -248,6 +242,9 @@ for (pkg in packages) {
   
 9. **`best_params.joblib`**:
    - Description: This file contains the best hyperparameters identified during model tuning in `01.poa.pipeline.ipynb`. It serves as the input for subsequent analyses, including sensitivity analysis in `04.mortality.sensitive.poa.ipynb`.
+
+10. **`demo.user.data.csv `**:
+   - Description: This file offers example user's data for web-server testing.
      
 ---
 ## Usage Guide
@@ -261,6 +258,9 @@ for (pkg in packages) {
 
 - **Output**:  
   - Predicted organ biological age values by the POA model.
+  - POA Model Performance Statistics.
+  - Well-trained POA model.
+  - Well-tuned hyperparameters.
 
 ---
 
@@ -271,7 +271,7 @@ for (pkg in packages) {
   - Ensure that the protein data includes the first column as `eid`, and the samples match the training dataset in terms of feature names, order, and structure.
 
 - **Note**:  
-  - SHAP value calculation is time-consuming.  
+  - SHAP value calculation is **time-consuming**.  
   - Feature importance data for the Body POA model is already provided in the dataset for convenient use.
 
 - **Output**:  
@@ -295,8 +295,8 @@ for (pkg in packages) {
   - **Data**:
   - Protein data: `demo.protData.csv` (protein features for input).
   - Phenotype data: `demo.phenobaData.csv` (target variables for prediction).
-  - Mortality-related proteins: `death.prot.name.xlsx` (to identify proteins for exclusion)
-  - Pre-tuned hyperparameters: `best_params.joblib` 
+  - Mortality-related proteins: `death.prot.name.xlsx` (to identify proteins for exclusion,already provided in the dataset for convenient use)
+  - Pre-tuned hyperparameters: `best_params.joblib` (already provided in the dataset for convenient use) 
 
 - **Output**:  
   - Predicted organ clock values by the Mortality Reduced Model.  
