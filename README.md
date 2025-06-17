@@ -27,28 +27,30 @@ This project leverages a support vector machine model to construct an **organ cl
 
 The project is organized as follows:
 ```
-├── data/                                   # Directory containing input and demo data
+├── data/                                   # Directory containing input and example data
 │   ├── demo.phenobaData.csv               # Example phenotype data file
 │   ├── demo.protData.csv                  # Example protein data file
-│   ├── demo.disease.onset.poa.csv         # Example longitudinal data with POA-based Gaps 
-│   ├── demo.all.cros.data.csv             # Example cross-sectional data with POA-based Gaps
-│   ├── demo.extreme.ager.csv              # Example longitudinal data with POA-based Age Type
-│   ├── death.prot.name.xlsx               # Mortality-related protein names file
+│   ├── demo.disease.onset.poa.csv         # Example longitudinal data with POA-based gaps
+│   ├── demo.all.cros.data.csv             # Example cross-sectional data with POA-based gaps
+│   ├── demo.extreme.ager.csv              # Example longitudinal data with POA-based age types
+│   ├── death.prot.name.xlsx               # File containing mortality-related protein names
 │   ├── Body_POA.joblib                    # Pre-trained Body POA model (example model)
 │   ├── FeatureImportance_Body_shap.xlsx   # SHAP output demo showcasing feature importance
-│   ├── best_params.joblib                 # Stores model-specific parameters for each organ (pre-tuned)
+│   ├── best_params.joblib                 # Pre-tuned model-specific parameters for each organ
+│   ├── demo.user.data.csv                 # Example user data for webserver
 │
 ├── analysis/                               # Directory for analysis scripts
-│   ├── association.analysis.crosectional.r    # Cross-sectional association analysis
-│   ├── extremeAger.identification.r          # Identification of extreme agers
+│   ├── association.analysis.crosectional.r    # Cross-sectional association analysis script
+│   ├── extremeAger.identification.r          # Script for identifying extreme agers
 │   ├── cox.analysis.disease.onset.r          # Cox regression analysis for disease onset
-│   ├── km.analysis.r                         # Kaplan-Meier survival analysis
+│   ├── km.analysis.r                         # Kaplan-Meier survival analysis script
 │
-├── 01.poa.pipeline.ipynb                  # Organ clock prediction model code
-├── 02.shap.importance.ipynb               # Code for calculating SHAP values
-├── 03.reduced.model.r                     # Code for constructing simplified models based on SHAP values
+├── 01.poa.pipeline.ipynb                  # Code for organ clock prediction models
+├── 02.shap.importance.ipynb               # Code for calculating SHAP feature importance values
+├── 03.reduced.model.r                     # Code for building simplified models based on SHAP values
 ├── 04.mortality.sensitive.poa.ipynb       # Mortality-sensitive POA analysis code
-├── 05.webserver.r                         # Webserver implementation for model deployment
+├── 05.run.web.pipe.sh                     # Shell script to run `05.retraining.poa.for.web.r`
+│   ├──  05.retraining.poa.for.web.r       # R script for retraining the POA model for web deployment
 ├── README.md                              # Project documentation and instructions
 
 ```
@@ -104,9 +106,10 @@ These scripts implement the main machine learning and statistical workflows in t
 - **`04.mortality.sensitive.poa.ipynb`**:
   - Performs sensitivity analysis for mortality-related proteins.
   - Example: Rebuilding organ clock predictions while excluding mortality-related proteins to evaluate their impact on the model.
-- **`05.webserver.r`**:
+- **`05.run.web.pipe.sh`**:
   - Deploys a web-based application for model deployment.
   - Allows users to upload protein data and receive organ clock predictions in real-time.
+  - 
 
 ------
 
@@ -115,7 +118,7 @@ These scripts implement the main machine learning and statistical workflows in t
 
 The project requires the following Python environment and dependencies:
 
-- **Python Version**: 3.9.x  
+- **Python Version: 3.9.x**
 - **Dependencies**:
   ```plaintext
   pandas>=2.2.0
@@ -129,7 +132,7 @@ The project requires the following Python environment and dependencies:
 
 The project also requires the following R environment and packages:
 
-- **R Version**: 4.x  
+- **R Version: 4.x**
 - **Packages**:
   ```plaintext
   readxl
@@ -151,7 +154,7 @@ for pkg in pandas numpy scikit-learn scipy tqdm shap joblib argparse; do
   if pip show $pkg >/dev/null 2>&1; then
     echo "$pkg is already installed."
   else
-    echo "⬇ $pkg is NOT installed. Installing now..."
+    echo "$pkg is NOT installed. Installing now..."
     # Install the package if not already installed
     pip install $pkg && echo "Successfully installed $pkg." || echo "Failed to install $pkg."
   fi
@@ -311,22 +314,17 @@ for (pkg in packages) {
   - Prediction：The re-trained POA model is applied to the user-provided protein data to generate organ-specific biological age predictions.
    
 - **Output**:
-  - Predicted Biological Ages.  
+  - Predicted Biological Ages.
+    
+- **Details**:
+    https://www.biosino.org/poa/index
+
+- **Note**:
+  **Due to UKBB data restrictions, we are unable to provide the complete individual-level dataset. The training set used in this example is for demonstration purposes only. Final results should be based on the web server.**
 
 - **Usage Example**:
     ```shell
-    Rscript 05.webserver.r \
-      --userdata userdata.csv \
-      --ukbbprot ukbb.prot.data.csv \
-      --ukbbba ukbb.phenoBA.data.csv \
-      --sampleid 1 \
-      --protein_from_column 7 \
-      --protein_end_column 606 \
-      --region_column 5 \
-      --sex_column 2 \
-      --precise_qc NO \
-      --output_prediction poa_body_organ_pred.csv \
-      --output_statistics poa_body_organ_stats.xlsx
+    ./05.run.web.pipe.sh
     ```
 
 
