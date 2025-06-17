@@ -187,53 +187,48 @@ dt_remove_missing <- function(dt, threshold = 0.2) {
   features <- names(dt)[-1]
 
   # Convert 0 values to NA
-
-  dt[, (features) := lapply(.SD, function(x) fifelse(x == 0, NA, x)), .SDcols = features]
-
+  dt[, (features) := lapply(.SD, function(x) {
+      x[x == 0] <- NA 
+      as.numeric(x)   
+    }), .SDcols = features]
   # Calculate the proportion of NA values
-
   na_ratio <- dt[, lapply(.SD, function(x) mean(is.na(x))), .SDcols = features]
-
   # Select features with NA ratio <= threshold
-
+  
   valid_cols <- names(na_ratio)[na_ratio <= threshold]
-
   message(sprintf("Feature filtering completed: Original features %d → Retained features %d (Threshold %.0f%%)",
                   length(features), length(valid_cols), threshold * 100))
 
   # Return result (keep ID and filtered features)
-
   dt[, c(id_col, valid_cols), with = FALSE]
 }
 
 # (2) Perform mean imputation for proteins with low missing rates
-
 impute_missing_with_mean <- function(dt, threshold = 0.05) {
   setDT(dt)  # Ensure dt is a data.table
-  numeric_cols <- names(dt)[sapply(dt, is.numeric)]
-
-  # Treat 0 as NA
-
-  dt[, (numeric_cols) := lapply(.SD, function(x) fifelse(x == 0, NA, x)), .SDcols = numeric_cols]
-
+  numeric_cols <- names(dt)[sapply(dt, is.numeric)]  # Identify numeric columns
+  
+  # Replace 0 with NA
   dt[, (numeric_cols) := lapply(.SD, function(x) {
-    valid_obs <- sum(!is.na(x))
-    if (valid_obs == 0) return(x)
-    
+    x[x == 0] <- NA  # Replace all 0s with NA
+    as.numeric(x)    # Ensure the return value is numeric
+  }), .SDcols = numeric_cols]
 
-    na_ratio <- mean(is.na(x))
+  # Perform mean imputation for columns with NA proportion below the threshold
+  dt[, (numeric_cols) := lapply(.SD, function(x) {
+    valid_obs <- sum(!is.na(x))  # Count non-NA values
+    if (valid_obs == 0) return(x)  # If all values are NA, return as-is
+
+    na_ratio <- mean(is.na(x))  # Calculate the proportion of NA values
     if (na_ratio < threshold) {
-      mean_value <- mean(x, na.rm = TRUE)
-      fifelse(is.na(x), mean_value, x)
-    } else {
-      x
+      mean_value <- mean(x, na.rm = TRUE)  # Compute the mean (excluding NA values)
+      x[is.na(x)] <- mean_value           # Fill NA values with the mean
     }
-
+    as.numeric(x)  # Ensure the return value is numeric
   }), .SDcols = numeric_cols]
 
   return(dt)
 }
-
 # (3) Detect missing patterns
 
 detect_missing_pattern <- function(dt, accept_threshold = TRUE, threshold = 0.1) {
@@ -248,21 +243,17 @@ detect_missing_pattern <- function(dt, accept_threshold = TRUE, threshold = 0.1)
   features <- names(dt)[-1]
 
   # Generate missing pattern: NA as 0, non-NA as 1
-
   missing_pattern <- dt[, lapply(.SD, function(x) ifelse(is.na(x), 0, 1)), .SDcols = features]
 
   # Combine the missing pattern for each row into a string
-
   dt[, pattern := apply(missing_pattern, 1, paste, collapse = ",")]
 
   # Count the number and proportion of samples for each pattern
-
   pattern_counts <- dt[, .N, by = pattern]
   total_samples <- nrow(dt)
   pattern_counts[, proportion := N / total_samples]
 
   # If accept_threshold is FALSE and the number of missing patterns exceeds 100,
-
   # re-run this function with accept_threshold set to TRUE
 
   if (!accept_threshold && nrow(pattern_counts) > 100) {
@@ -280,7 +271,6 @@ detect_missing_pattern <- function(dt, accept_threshold = TRUE, threshold = 0.1)
   }
 
   # Determine the training features for each group
-
   pattern_train_features <- pattern_counts[, {
     if (.BY$group == "G0") {
       list(train_features = list(features))
@@ -319,17 +309,19 @@ detect_missing_pattern <- function(dt, accept_threshold = TRUE, threshold = 0.1)
 }
 
 # (4) Protein data preprocessing: perform log10(x+1) transformation
-
 transfer_log10x1 <- function(dt) {
-  id_col <- names(dt)[1]
-  features <- names(dt)[-1]
+  id_col <- names(dt)[1]  # Get the ID column name
+  features <- names(dt)[-1]  # Get the feature column names
 
+  # Apply log10(x + 1) transformation on feature columns and handle NA values
   dt_trans <- dt[, lapply(.SD, function(x) {
-    safe_vals <- ifelse(x + 1 <= 0, NA_real_, x)
-    log_vals <- log10(safe_vals + 1)
-    fifelse(is.na(log_vals), 0, log_vals)
+    safe_vals <- ifelse(x + 1 <= 0, NA_real_, x)  # Replace invalid values with NA
+    log_vals <- log10(safe_vals + 1)  # Perform log10(x + 1) transformation
+    log_vals[is.na(log_vals)] <- 0  # Replace NA values with 0
+    as.numeric(log_vals)  # Ensure the return value is numeric
   }), .SDcols = features]
 
+  # Combine the transformed feature columns with the ID column
   dt_trans <- cbind(dt[, ..id_col], dt_trans)
   setnames(dt_trans, c(id_col, features))
   return(dt_trans)
