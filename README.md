@@ -289,6 +289,8 @@ for (pkg in packages) {
   - Metrics for the Reduced POA Model.  
   - The protein list included in the Reduced Model.
 
+------
+
 ### 4. Sensitive Analysis for Information Gain from Proteins
 
 - **Load Model and Data**:  
@@ -301,6 +303,8 @@ for (pkg in packages) {
 - **Output**:  
   - Predicted organ clock values by the Mortality Reduced Model.  
   - Metrics for the Mortality Reduced POA Model.  
+
+------
 
 ### 5. Customized POA Model Provided for Users via Webserver
 
