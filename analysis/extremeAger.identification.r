@@ -90,7 +90,7 @@ extreme_ager_identification <- function(dat, set) {
   return(rlt)
 }
 
-alldata <- fread('./data/demo.disease.onset.poa.csv')
+alldata <- fread('./demo.disease.onset.poa.csv')
 setDF(alldata)
 
 organ <- c('Body','Cardiovascular','Hepatic','Immune','Metabolic','Musculoskeletal','Pulmonary','Renal')
