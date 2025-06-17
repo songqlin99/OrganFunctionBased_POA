@@ -8,7 +8,7 @@ library(ggplot2)
 library(grid)
 library(ggpubr)
 
-rdat1 <- fread('./data/demo.extreme.ager.csv')
+rdat1 <- fread('./demo.extreme.ager.csv')
 disease_group=c('Mortality','Disease1','Disease2','Disease3')
 
 # Take Body for example
