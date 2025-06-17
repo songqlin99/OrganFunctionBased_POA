@@ -1,5 +1,12 @@
 #!/bin/bash
 
+if [ ! -d "./output" ]; then
+  mkdir ./output
+  echo "[INFO] 'output' directory not found. Created 'output' directory."
+else
+  echo "[INFO] 'output' directory already exists."
+fi
+
 Rscript 05.retraining.poa.for.web.r \
   --userdata ./data/demo.user.data.csv \
   --ukbbprot ./data/demo.protData.csv \
