@@ -7,7 +7,6 @@ library(data.table)
 library(dplyr)
 library(tidyr)
 library(MASS)
-library(ggplot2)
 library(writexl)
 options(stringsAsFactors = FALSE)
 
