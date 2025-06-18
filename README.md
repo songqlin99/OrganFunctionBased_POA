@@ -27,6 +27,19 @@ This project leverages a support vector machine model to construct an **organ cl
 
 The project is organized as follows:
 ```
+
+├── 01.poa.pipeline.ipynb                  # Code for organ clock prediction models
+│   ├──  01.poa.pipeline.py                # Python script same with `01.poa.pipeline.ipynb`
+├── 02.shap.importance.ipynb               # Code for calculating SHAP feature importance values
+│   ├──  02.shap.importance.py             # Python script same with `02.shap.importance.ipynb`
+├── 03.reduced.model.r                     # Code for building simplified models based on SHAP values
+├── 04.mortality.sensitive.poa.ipynb       # Mortality-sensitive POA analysis code
+│   ├──  04.mortality.sensitive.poa.py     # Python script for same with `04.mortality.sensitive.poa.ipynb`
+├── 05.run.web.pipe.sh                     # Shell script to run `05.retraining.poa.for.web.r`
+│   ├──  05.retraining.poa.for.web.r       # R script for retraining the POA model for web deployment
+├── README.md                              # Project documentation and instructions
+├── requirements.txt                       # Python dependencies list
+│
 ├── data/                                   # Directory containing input and example data
 │   ├── demo.phenobaData.csv               # Example phenotype data file
 │   ├── demo.protData.csv                  # Example protein data file
@@ -44,18 +57,6 @@ The project is organized as follows:
 │   ├── extremeAger.identification.r          # Script for identifying extreme agers
 │   ├── cox.analysis.disease.onset.r          # Cox regression analysis for disease onset
 │   ├── km.analysis.r                         # Kaplan-Meier survival analysis script
-│
-├── 01.poa.pipeline.ipynb                  # Code for organ clock prediction models
-│   ├──  01.poa.pipeline.py                # Python script same with `01.poa.pipeline.ipynb`
-├── 02.shap.importance.ipynb               # Code for calculating SHAP feature importance values
-│   ├──  02.shap.importance.py             # Python script same with `02.shap.importance.ipynb`
-├── 03.reduced.model.r                     # Code for building simplified models based on SHAP values
-├── 04.mortality.sensitive.poa.ipynb       # Mortality-sensitive POA analysis code
-│   ├──  04.mortality.sensitive.poa.py     # Python script for same with `04.mortality.sensitive.poa.ipynb`
-├── 05.run.web.pipe.sh                     # Shell script to run `05.retraining.poa.for.web.r`
-│   ├──  05.retraining.poa.for.web.r       # R script for retraining the POA model for web deployment
-├── README.md                              # Project documentation and instructions
-├── requirements.txt                       # Python dependencies list
 
 ```
 ## **Detailed Descriptions of Key Components**
