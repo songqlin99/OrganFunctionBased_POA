@@ -46,9 +46,12 @@ The project is organized as follows:
 │   ├── km.analysis.r                         # Kaplan-Meier survival analysis script
 │
 ├── 01.poa.pipeline.ipynb                  # Code for organ clock prediction models
+│   ├──  01.poa.pipeline.py                # Python script same with `01.poa.pipeline.ipynb`
 ├── 02.shap.importance.ipynb               # Code for calculating SHAP feature importance values
+│   ├──  02.shap.importance.py             # Python script same with `02.shap.importance.ipynb`
 ├── 03.reduced.model.r                     # Code for building simplified models based on SHAP values
 ├── 04.mortality.sensitive.poa.ipynb       # Mortality-sensitive POA analysis code
+│   ├──  04.mortality.sensitive.poa.py     # Python script for same with `04.mortality.sensitive.poa.ipynb`
 ├── 05.run.web.pipe.sh                     # Shell script to run `05.retraining.poa.for.web.r`
 │   ├──  05.retraining.poa.for.web.r       # R script for retraining the POA model for web deployment
 ├── README.md                              # Project documentation and instructions
@@ -96,9 +99,12 @@ These scripts implement the main machine learning and statistical workflows in t
   - Implements the organ clock prediction pipeline.
   - Includes data preprocessing, feature selection, model training, and evaluation using cross-validation.
   - This notebook is designed to be run step-by-step in a Jupyter Notebook environment.
+  - Python script is also provided.
+    
 - **`02.shap.importance.ipynb`**:
   - Calculates SHAP values to explain feature contributions in trained models.
   - This notebook is designed to be run step-by-step in a Jupyter Notebook environment.
+  - Python script is also provided.
 
 - **`03.reduced.model.r`**:
   - Constructs simplified models by selecting top-ranked features based on SHAP importance values.
@@ -109,6 +115,7 @@ These scripts implement the main machine learning and statistical workflows in t
   - Performs sensitivity analysis for mortality-related proteins.
   - Example: Rebuilding organ clock predictions while excluding mortality-related proteins to evaluate their impact on the model.
   - This notebook is designed to be run step-by-step in a Jupyter Notebook environment.
+  - Python script is also provided.
     
 - **`05.run.web.pipe.sh`**:
   - Deploys a web-based application for model deployment.
