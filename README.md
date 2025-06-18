@@ -122,21 +122,21 @@ These scripts implement the main machine learning and statistical workflows in t
 
 The project requires the following Python environment and dependencies:
 
-- **Python Version: 3.9.x**
+- **Python Version: 3.9.9**
 - **Dependencies**:
   ```plaintext
-  pandas>=2.2.0
-  numpy>=1.18.0
-  scikit-learn>= 1.6.1
-  scipy>=1.10.1
-  shap>=0.45.0
-  tqdm>=4.66.0
-  joblib>=1.2.0
+  pandas==2.2.3
+  numpy==1.23.5
+  scikit-learn==1.6.1
+  scipy==1.8.1
+  shap==0.45.0
+  tqdm==4.66.2
+  joblib==1.3.2
   ```
 
 The project also requires the following R environment and packages:
 
-- **R Version: 4.x**
+- **R Version: 4.1**
 - **Packages**:
   ```plaintext
   readxl
